@@ -31,6 +31,7 @@ This event is not cancelable.
 |void|setAmount(int value)|
 
 # Recipe  
+### Update Recipe  
 `package biggestxuan.emcworld.api.recipe;`
 
 Interface `IUpdateRecipe`
@@ -46,3 +47,40 @@ Not supported JEI Plugin.
 |ItemStack|getOutput()|
 |long|costEMC()|
 |default int|recipeLevel() {return 0;}|
+
+### Infuser Recipe  
+You can use datapack or CraftTweaker to add a infuser recipe.  
+Datapack:  
+```
+{
+  "type": "emcworld:infuser",
+  "ingredients": [
+    {
+      "item": "minecraft:coal"
+    }
+  ],
+  "output": {
+    "item": "minecraft:diamond"
+  },
+  "craftLevel": 1,
+  "costEMC": 7500,
+  "costTime": 100
+}
+```
+### Steel Furnace Recipe  
+You can use datapack or CraftTweaker to add a Steel Furance recipe.  
+Datapack:  
+```
+{
+  "type": "emcworld:steel_furnace",
+  "ingredients": [
+    {
+      "item": "mekanism:enriched_iron"
+    }
+  ],
+  "output": {
+    "item": "mekanism:dust_steel"
+  },
+  "time": 200
+}
+```
