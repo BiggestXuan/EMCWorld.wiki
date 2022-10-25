@@ -1,7 +1,7 @@
 # Event
 `package biggestxuan.emcworld.api.event;`  
   
-All event extends PlayerEvent.  
+All events extends PlayerEvent.  
 ### PlayerAddMaxLevelEvent
  
 This event fired when player use item to add max professional level.  
@@ -29,3 +29,20 @@ This event is not cancelable.
 |-|-|
 |int|getAmount()|
 |void|setAmount(int value)|
+
+# Recipe  
+`package biggestxuan.emcworld.api.recipe;`
+
+Interface `IUpdateRecipe`
+
+Use enum implements this interface to add UpdateRecipe.  
+If recipe level reach 1,this recipe only craft by Advanced Update Core.  
+Input and Output amount always only 1.  
+Not supported JEI Plugin.  
+  
+|Modifier and Type|Method|
+|-|-|
+|ItemStack|getInput()|
+|ItemStack|getOutput()|
+|long|costEMC()|
+|default int|recipeLevel() {return 0;}|
