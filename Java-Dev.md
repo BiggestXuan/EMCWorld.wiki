@@ -138,12 +138,22 @@ Method:
 |-|-|
 |@Override double|costEMCWhenAttack(ItemStack stack)|
 |@Override long|getTickCost(ItemStack stack)|
-|@Override||
-|@Override||
-|@Override||
-|@Override||
-|@Override||
-|@Override||
+|abstract long|EMCModifySecond(ItemStack stack)|
+|@Override int|getMaxLevel()|
+|@Override float|getSpeed(ItemStack stack)|
+|@Override int|getLevel(ItemStack stack)|
+|@Override void|setLevel(ItemStack stack, int level)|
+|@Override void|addLevel(ItemStack stack, int level)|
+|@Override void|lossLevel(ItemStack stack, int level)|
+|@Override int|getWeightRequired(ItemStack stack)|
+|@Override void|appendHoverText(@Nonnull ItemStack p_77624_1_, @Nullable World p_77624_2_, List<ITextComponent> p_77624_3_, @Nonnull ITooltipFlag p_77624_4_)|
+|@Override ITextComponent|getName(@Nonnull ItemStack p_200295_1_)|
+|@Override int|getWeight(ItemStack stack)|
+|@Override boolean|isEnchantable(ItemStack p_77616_1_)|
+|abstract float|extraHealth(ItemStack stack)|
+|abstract double|hurtRate(ItemStack stack)|
+|static EquipmentSlotType|getType(int index)|
+
 
 # Recipe  
 ### Update Recipe  
