@@ -1,7 +1,7 @@
 # EMCWorld API  
 This wiki for modpack version: `0.1.0`  
   
-Get INSTANCE : `biggestxuan.emcworld.api.getInstance();`  
+Get INSTANCE : `biggestxuan.emcworld.api.EMCWorldAPI.getInstance();`  
 |Modifier and Type|Method|
 |-|-|
 |static EMCWorldAPI|getInstance()|
