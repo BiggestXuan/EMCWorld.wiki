@@ -126,7 +126,7 @@ Remove a Compression Recipe.
 ### Mekanism
 Wow, recipes are too many!I want to take a shower~  
 
-### Natura Aura  
+### Nature Aura  
 Add a Nature Altar Recipe.  
 `function natureAltarRecipe(input as IIngredient,output as ItemStack,type as int,aura as int) as void`  
 Type: 1 -> `"overworld"`; 2 -> `"nether"`; 3 -> `"end"` ; 4 -> `"other"`  
