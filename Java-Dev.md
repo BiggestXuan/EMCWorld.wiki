@@ -127,10 +127,22 @@ Method:
 |-|-|
 |void|appendHoverText(@Nonnull ItemStack p_77624_1_, @Nullable World p_77624_2_, @Nonnull List<ITextComponent> p_77624_3_, @Nonnull ITooltipFlag p_77624_4_)|
 
+### BaseWeaponItem
+`biggestxuan.emcworld.api.item.equipment.weapon`  
+Extends `net.minecraft.item.SwordItem` implements `INeedLevelItem`  
+Constructor:  
+`public BaseWeaponItem(IItemTier tier,int damage,float damageSpeed)`  
+  
+Method:
+|Modifier and Type|Method|
+|-|-|
+|boolean|isFireResistant()|
+|net.minecraft.item.Rarity|getRarity(@Nonnull ItemStack stack)|
+
 ### BaseArmorItem
 `package biggestxuan.emcworld.api.item.equipment.armor`  
   
-Extends `net.minecraft.item.ArmorItem`.
+Extends `net.minecraft.item.ArmorItem`.  
 Constructor:  
 `public BaseArmorItem(IArmorMaterial p_i48534_1_, EquipmentSlotType p_i48534_2_, Properties p_i48534_3_)`  
 `public BaseArmorItem(IArmorMaterial p_i48534_1_, EquipmentSlotType p_i48534_2_)`
