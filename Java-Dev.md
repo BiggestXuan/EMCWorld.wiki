@@ -1,3 +1,15 @@
+# EMCWorld API  
+Get INSTANCE : `biggestxuan.emcworld.api.getInstance();`  
+|Modifier and Type|Method|
+|-|-|
+|static EMCWorldAPI|getInstance()|
+|IUtilCapability|getUtilCapability(PlayerEntity player)|
+|IPlayerSkillCapability|getPlayerSkillCapability(PlayerEntity player)|
+|IItemTier|getGodWeaponTier()|
+|IItemTier|getATMTier()|
+|IItemTier|getVibraniumTier()|
+|IItemTier|getUnobtainiumTier()|
+  
 # Event
 `package biggestxuan.emcworld.api.event;`  
   
@@ -29,6 +41,109 @@ This event is not cancelable.
 |-|-|
 |int|getAmount()|
 |void|setAmount(int value)|
+
+# Item  
+## Base Abstract Class  
+### BaseCuriosItem
+Extend EWItem.  
+Constructor:  
+`public BaseCuriosItem(int durability)`
+Method:  
+|Modifier and Type|Method|
+|-|-|
+|@Override boolean|isFireResistant()|
+|@Override double|getEMCCostRate()|
+  
+### BaseDifficultyItem
+Extend EWItem.  
+All items inherited from this class require a world difficulty greater than or equal to the set difficulty to get.  
+  
+Constructor:  
+`public BaseDifficultyItem(float difficulty,boolean isHardCore,TranslationTextComponent usage)`  
+`public BaseDifficultyItem(float difficulty,boolean isHardCore)`  
+`public BaseDifficultyItem(Properties properties)`  
+  
+Field:  
+|Modifier and Type|Method|
+|-|-|
+|protected float|difficulty|
+|protected boolean|isHardCore|
+|protected TranslationTextComponent|usage|  
+
+Method:  
+|Modifier and Type|Method|
+|-|-|
+|float|getDifficulty()|
+|boolean|isHardCore()|
+|@Override void|appendHoverText(@Nonnull ItemStack p_77624_1_, @Nullable World p_77624_2_, @Nonnull List<ITextComponent> p_77624_3_, @Nonnull ITooltipFlag p_77624_4_) |  
+
+### BaseFestivalItem
+Extends BaseFoodItem.  
+Constructor:  
+`public BaseFestivalItem(int h,float s,String info)`
+  
+Field:  
+|Modifier and Type|Method|
+|-|-|
+|private String|info|
+  
+Method:
+|Modifier and Type|Method|
+|-|-|
+|@Override void|appendHoverText(@Nonnull ItemStack p_77624_1_, @Nullable World p_77624_2_, @Nonnull List<ITextComponent> p_77624_3_, @Nonnull ITooltipFlag p_77624_4_)|
+|@Override double|getEMCCostRate()| 
+
+### BaseFoodItem  
+Extends EWItem.
+Constructor:  
+`public BaseFoodItem(int hunger, int saturation)`  
+`public BaseFoodItem(int hunger, float saturation,boolean hasCreativeTab)`  
+
+### BaseModPackItem  
+Extends EWItem.  
+Constructor: 
+`BaseModPackItem(String name,String usage)`
+  
+Field:  
+|Modifier and Type|Method|
+|-|-|
+|private String|name|
+|private String|usage|
+  
+Method:
+|Modifier and Type|Method|
+|-|-|
+|@Override void|appendHoverText(@Nonnull ItemStack p_77624_1_, @Nullable World p_77624_2_, @Nonnull List<ITextComponent> p_77624_3_, @Nonnull ITooltipFlag p_77624_4_)|
+
+### BaseArmorItem
+Extends net.minecraft.item.ArmorItem.
+Constructor:  
+`public BaseArmorItem(IArmorMaterial p_i48534_1_, EquipmentSlotType p_i48534_2_, Properties p_i48534_3_)`  
+`public BaseArmorItem(IArmorMaterial p_i48534_1_, EquipmentSlotType p_i48534_2_)`
+  
+Method:
+|Modifier and Type|Method|
+|-|-|
+|@Override boolean|isFireResistant()|
+|@Override net.minecraft.item.Rarity|getRarity(@Nonnull ItemStack stack)|
+
+### BaseEMCGodArmorItem
+Extends BaseArmorItem implements IUpgradeableMaterial,IUpgradeableArmor,ISpeedArmor.  
+Constructor:  
+`public BaseEMCGodArmorItem(IArmorMaterial p_i48534_1_, EquipmentSlotType p_i48534_2_)`  
+`public BaseEMCGodArmorItem(IArmorMaterial p_i48534_1_, int p_i48534_2_) `  
+  
+Method:
+|Modifier and Type|Method|
+|-|-|
+|@Override double|costEMCWhenAttack(ItemStack stack)|
+|@Override long|getTickCost(ItemStack stack)|
+|@Override||
+|@Override||
+|@Override||
+|@Override||
+|@Override||
+|@Override||
 
 # Recipe  
 ### Update Recipe  
