@@ -84,7 +84,7 @@ Method:
 
 ### INeedLevelItem
 `package biggestxuan.emcworld.api.item`  
-Items that implement this interface must reach a certain class level before they can be used.  
+Items that implement this interface must reach a certain professional level before they can be used.  
   
 Method:  
 |Modifier and Type|Method|
@@ -121,7 +121,7 @@ Method:
 ### IUpgradeableItem
 `biggestxuan.emcworld.api.item`  
 Extends `ICostEMCItem`, `ISecondEMCItem`, `IEMCRepairableItem`  
-Items that implement this interface can strengthen levels in the weapon upgrade core.  
+Items that implement this interface can upgrade levels in the weapon upgrade core.  
   
 Method:  
 |Modifier and Type|Method|
@@ -136,7 +136,7 @@ Method:
 
 ### IUpgradeableMaterial
 `package biggestxuan.emcworld.api.item`
-Items that implement this interface can be used as materials in weapon enhancement cores.  
+Items that implement this interface can be used as materials in weapon upgrade cores.  
   
 Method:  
 |Modifier and Type|Method|
