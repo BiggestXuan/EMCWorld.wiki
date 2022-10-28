@@ -46,18 +46,22 @@ This event is not cancelable.
 
 # Item  
 ## Base Abstract Class  
-### BaseCuriosItem
-Extend EWItem.  
+### BaseCuriosItem  
+`package biggestxuan.emcworld.api.item.base`  
+  
+Extend `EWItem`.   
 Constructor:  
 `public BaseCuriosItem(int durability)`
 Method:  
 |Modifier and Type|Method|
 |-|-|
-|@Override boolean|isFireResistant()|
-|@Override double|getEMCCostRate()|
+|boolean|isFireResistant()|
+|double|getEMCCostRate()|
   
-### BaseDifficultyItem
-Extend EWItem.  
+### BaseDifficultyItem  
+`package biggestxuan.emcworld.api.item.base`  
+  
+Extend `EWItem`.  
 All items inherited from this class require a world difficulty greater than or equal to the set difficulty to get.  
   
 Constructor:  
@@ -77,10 +81,12 @@ Method:
 |-|-|
 |float|getDifficulty()|
 |boolean|isHardCore()|
-|@Override void|appendHoverText(@Nonnull ItemStack p_77624_1_, @Nullable World p_77624_2_, @Nonnull List<ITextComponent> p_77624_3_, @Nonnull ITooltipFlag p_77624_4_) |  
+|void|appendHoverText(@Nonnull ItemStack p_77624_1_, @Nullable World p_77624_2_, @Nonnull List<ITextComponent> p_77624_3_, @Nonnull ITooltipFlag p_77624_4_) |  
 
 ### BaseFestivalItem
-Extends BaseFoodItem.  
+`package biggestxuan.emcworld.api.item.base`  
+  
+Extends `BaseFoodItem`.  
 Constructor:  
 `public BaseFestivalItem(int h,float s,String info)`
   
@@ -92,17 +98,21 @@ Field:
 Method:
 |Modifier and Type|Method|
 |-|-|
-|@Override void|appendHoverText(@Nonnull ItemStack p_77624_1_, @Nullable World p_77624_2_, @Nonnull List<ITextComponent> p_77624_3_, @Nonnull ITooltipFlag p_77624_4_)|
-|@Override double|getEMCCostRate()| 
+|void|appendHoverText(@Nonnull ItemStack p_77624_1_, @Nullable World p_77624_2_, @Nonnull List<ITextComponent> p_77624_3_, @Nonnull ITooltipFlag p_77624_4_)|
+|double|getEMCCostRate()| 
 
 ### BaseFoodItem  
-Extends EWItem.
+`package biggestxuan.emcworld.api.item.base`  
+  
+Extends `EWItem`.
 Constructor:  
 `public BaseFoodItem(int hunger, int saturation)`  
 `public BaseFoodItem(int hunger, float saturation,boolean hasCreativeTab)`  
 
 ### BaseModPackItem  
-Extends EWItem.  
+`package biggestxuan.emcworld.api.item.base`  
+  
+Extends `EWItem`. 
 Constructor: 
 `BaseModPackItem(String name,String usage)`
   
@@ -115,10 +125,12 @@ Field:
 Method:
 |Modifier and Type|Method|
 |-|-|
-|@Override void|appendHoverText(@Nonnull ItemStack p_77624_1_, @Nullable World p_77624_2_, @Nonnull List<ITextComponent> p_77624_3_, @Nonnull ITooltipFlag p_77624_4_)|
+|void|appendHoverText(@Nonnull ItemStack p_77624_1_, @Nullable World p_77624_2_, @Nonnull List<ITextComponent> p_77624_3_, @Nonnull ITooltipFlag p_77624_4_)|
 
 ### BaseArmorItem
-Extends net.minecraft.item.ArmorItem.
+`package biggestxuan.emcworld.api.item.equipment.armor`  
+  
+Extends `net.minecraft.item.ArmorItem`.
 Constructor:  
 `public BaseArmorItem(IArmorMaterial p_i48534_1_, EquipmentSlotType p_i48534_2_, Properties p_i48534_3_)`  
 `public BaseArmorItem(IArmorMaterial p_i48534_1_, EquipmentSlotType p_i48534_2_)`
@@ -126,11 +138,13 @@ Constructor:
 Method:
 |Modifier and Type|Method|
 |-|-|
-|@Override boolean|isFireResistant()|
-|@Override net.minecraft.item.Rarity|getRarity(@Nonnull ItemStack stack)|
+|boolean|isFireResistant()|
+|net.minecraft.item.Rarity|getRarity(@Nonnull ItemStack stack)|
 
 ### BaseEMCGodArmorItem
-Extends BaseArmorItem implements IUpgradeableMaterial,IUpgradeableArmor,ISpeedArmor.  
+`package biggestxuan.emcworld.api.item.equipment.armor`  
+  
+Extends `BaseArmorItem` implements `IUpgradeableMaterial`,`IUpgradeableArmor`,`ISpeedArmor`.  
 Constructor:  
 `public BaseEMCGodArmorItem(IArmorMaterial p_i48534_1_, EquipmentSlotType p_i48534_2_)`  
 `public BaseEMCGodArmorItem(IArmorMaterial p_i48534_1_, int p_i48534_2_) `  
@@ -138,24 +152,67 @@ Constructor:
 Method:
 |Modifier and Type|Method|
 |-|-|
-|@Override double|costEMCWhenAttack(ItemStack stack)|
-|@Override long|getTickCost(ItemStack stack)|
+|double|costEMCWhenAttack(ItemStack stack)|
+|long|getTickCost(ItemStack stack)|
 |abstract long|EMCModifySecond(ItemStack stack)|
-|@Override int|getMaxLevel()|
-|@Override float|getSpeed(ItemStack stack)|
-|@Override int|getLevel(ItemStack stack)|
-|@Override void|setLevel(ItemStack stack, int level)|
-|@Override void|addLevel(ItemStack stack, int level)|
-|@Override void|lossLevel(ItemStack stack, int level)|
-|@Override int|getWeightRequired(ItemStack stack)|
-|@Override void|appendHoverText(@Nonnull ItemStack p_77624_1_, @Nullable World p_77624_2_, List<ITextComponent> p_77624_3_, @Nonnull ITooltipFlag p_77624_4_)|
-|@Override ITextComponent|getName(@Nonnull ItemStack p_200295_1_)|
-|@Override int|getWeight(ItemStack stack)|
-|@Override boolean|isEnchantable(ItemStack p_77616_1_)|
+|int|getMaxLevel()|
+|float|getSpeed(ItemStack stack)|
+|int|getLevel(ItemStack stack)|
+|void|setLevel(ItemStack stack, int level)|
+|void|addLevel(ItemStack stack, int level)|
+|void|lossLevel(ItemStack stack, int level)|
+|int|getWeightRequired(ItemStack stack)|
+|void|appendHoverText(@Nonnull ItemStack p_77624_1_, @Nullable World p_77624_2_, List<ITextComponent> p_77624_3_, @Nonnull ITooltipFlag p_77624_4_)|
+|ITextComponent|getName(@Nonnull ItemStack p_200295_1_)|
+|int|getWeight(ItemStack stack)|
+|boolean|isEnchantable(ItemStack p_77616_1_)|
 |abstract float|extraHealth(ItemStack stack)|
 |abstract double|hurtRate(ItemStack stack)|
 |static EquipmentSlotType|getType(int index)|
 
+### BaseEMCGodWeapon
+`package biggestxuan.emcworld.api.item.equipment.weapon`  
+  
+Extends `BaseWeaponItem` implements `IUpgradeableWeapon`, `IUpgradeableMaterial`, `vazkii.botania.api.mana.ILensEffect`  
+Constructor:  
+`public BaseEMCGodWeapon(float baseDamage,String name,int color)`  
+  
+Field:  
+|Modifier and Type|Method|
+|-|-|
+|protected final float|baseDamage|
+|private final String|name|
+|private final int|color|  
+  
+Method:
+|Modifier and Type|Method|
+|-|-|
+|@ZenCodeType.Method static int|getWeaponMaxLevel()|
+|int|getMaxLevel()|
+|int|getUseLevel(ItemStack stack)|
+|boolean|canBeHurtBy(@Nonnull DamageSource p_234685_1_)|
+|long|getTickCost(ItemStack stack)|
+|abstract long|EMCModifySecond(ItemStack stack)|
+|int|getLevel(ItemStack stack)|
+|void|setLevel(ItemStack stack, int level)|
+|void|addLevel(ItemStack stack, int level)|
+|void|lossLevel(ItemStack stack, int level)|
+|abstract float|getAdditionsDamage(ItemStack stack)|
+|abstract double|getAttackRange(ItemStack stack)|
+|void|appendHoverText(@Nonnull ItemStack p_77624_1_, @Nullable World p_77624_2_, List<ITextComponent> p_77624_3_, @Nonnull ITooltipFlag p_77624_4_) |
+|ITextComponent|getName(@Nonnull ItemStack p_200295_1_)|
+|private int|getColor()|
+|void|spawnManaBurst(PlayerEntity player)|
+|abstract int|getEnchantmentValue()|
+|ActionResult<ItemStack>|use(World p_77659_1_, PlayerEntity p_77659_2_, @Nonnull Hand p_77659_3_)|
+|Rarity|getRarity(@Nonnull ItemStack p_77613_1_)|
+|private float|getManaBurstDamage(ItemStack stack)|
+|abstract double|costEMCWhenAttack(ItemStack stack)|
+|void|inventoryTick(@Nonnull ItemStack p_77663_1_, @Nonnull World p_77663_2_, @Nonnull Entity p_77663_3_, int p_77663_4_, boolean p_77663_5_)|
+|void|apply(ItemStack stack, BurstProperties props) |
+|boolean|collideBurst(IManaBurst burst, RayTraceResult pos, boolean isManaBlock, boolean dead, ItemStack stack)|
+|void|(IManaBurst burst, ItemStack stack)|
+|boolean|doParticles(IManaBurst burst, ItemStack stack)|
 
 # Recipe  
 ### Update Recipe  
