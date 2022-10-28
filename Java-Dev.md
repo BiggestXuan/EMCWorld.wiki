@@ -12,39 +12,138 @@ Get INSTANCE : `biggestxuan.emcworld.api.EMCWorldAPI.getInstance();`
 |IItemTier|getVibraniumTier()|
 |IItemTier|getUnobtainiumTier()|
   
-# Event
-`package biggestxuan.emcworld.api.event;`  
-  
-All events extends PlayerEvent.  
-### PlayerAddMaxLevelEvent
- 
-This event fired when player use item to add max professional level.  
-It is not cancelable.  
-
-|Modifier and Type|Method|
-|-|-|
-|int|getOriginalLevel()|
-|int|getNowLevel()|
-
-### PlayerCostEMCEvent  
-This event fired when player cost emc,such as attacking mob,hurt damage,use hoe etc.  
-Use transmutation table don't fire this event.  
-This event is not cancelable.  
-
-|Modifier and Type|Method|
-|-|-|
-|long|getEMC()|
-
-### PlayerGetXPEvent  
-This event fired when player get professional exp.  
-You can modify exp amount.  
-This event is not cancelable.  
-|Modifier and Type|Method|
-|-|-|
-|int|getAmount()|
-|void|setAmount(int value)|
-
 # Item  
+## Interface  
+### ISpeedArmor  
+`package biggestxuan.emcworld.api.item.equipment.armor`  
+Equipment that implements this interface can increase the player's movement speed.  
+  
+Method:  
+|Modifier and Type|Method|
+|-|-|
+|float|getSpeed(ItemStack stack)|
+
+### IUpgradeableArmor
+`package biggestxuan.emcworld.api.item.equipment.armor`  
+Extends `IUpgradeableItem`  
+Implementing this interface allows equipment upgrades,improve player's max health and modify players hurt rate.  
+  
+Method:  
+|Modifier and Type|Method|
+|-|-|
+|double|hurtRate(ItemStack stack)|
+|float|extraHealth(ItemStack stack)|
+
+### IRangeAttackWeapon
+`package biggestxuan.emcworld.api.item.equipment.weapon`  
+Implementing this interface allows the weapon to have a range attack.
+    
+Method:  
+|Modifier and Type|Method|
+|-|-|
+|double|getAttackRange(ItemStack stack)|
+
+### IUpgradeableWeapon
+`package biggestxuan.emcworld.api.item.equipment.weapon`  
+Implementing this interface allows weapons to be upgraded while gaining additional damage.  
+  
+Method:  
+|Modifier and Type|Method|
+|-|-|
+|float|getAdditionsDamage(ItemStack stack)|
+|double|getAttackRange(ItemStack stack)|
+
+### ICostEMCItem
+`package biggestxuan.emcworld.api.item`  
+Items that implement this interface can modify the item's EMC multiplier, such as using item attacks, death penalties, and picking up this item.  
+  
+Method:  
+|Modifier and Type|Method|
+|-|-|
+|double|getEMCCostRate()|
+|double|costEMCWhenAttack(ItemStack stack)|
+
+### IDifficultyItem 
+`package biggestxuan.emcworld.api.item`  
+Items that implement this interface must be above the specified difficulty level to be acquired and used.  
+  
+Method:  
+|Modifier and Type|Method|
+|-|-|
+|double|getDifficulty()|
+|boolean|isHardcore()|
+
+### IEMCRepairableItem
+`package biggestxuan.emcworld.api.item`  
+Items that implement this interface will automatically use EMC to repair items when the player is in the inventory.  
+  
+Method:  
+|Modifier and Type|Method|
+|-|-|
+|long|getTickCost(ItemStack stack)|
+
+### INeedLevelItem
+`package biggestxuan.emcworld.api.item`  
+Items that implement this interface must reach a certain class level before they can be used.  
+  
+Method:  
+|Modifier and Type|Method|
+|-|-|
+|double|getUseLevel(ItemStack stack)|
+
+### IPlayerDifficultyItem
+`package biggestxuan.emcworld.api.item`  
+Items that implement this interface must reach a set level of difficulty throughout the game to be used.  
+  
+Method:  
+|Modifier and Type|Method|
+|-|-|
+|double|requireDifficulty()|
+
+### ISecondEMCItem
+`package biggestxuan.emcworld.api.item`  
+Items that implement this interface increase or decrease a certain amount of EMC per second in the player's inventory.  
+  
+Method:  
+|Modifier and Type|Method|
+|-|-|
+|long|EMCModifySecond(ItemStack stack)|
+
+### ISponsorItem
+`package biggestxuan.emcworld.api.item`  
+Items that implement this interface correspond to sponsors who see thanks.  
+  
+Method:  
+|Modifier and Type|Method|
+|-|-|
+|default biggestxuan.emcworld.common.utils.Sponsors|getSponsor()|
+ 
+### IUpgradeableItem
+`biggestxuan.emcworld.api.item`  
+Extends `ICostEMCItem`, `ISecondEMCItem`, `IEMCRepairableItem`  
+Items that implement this interface can strengthen levels in the weapon upgrade core.  
+  
+Method:  
+|Modifier and Type|Method|
+|-|-|
+|int|getMaxLevel()|
+|int|getLevel(ItemStack stack)|
+|void|setLevel(ItemStack stack, int level)|
+|void|addLevel(ItemStack stack, int level)|
+|void|lossLevel(ItemStack stack, int level)|
+|default int|getWeightRequired(ItemStack stack)|
+|default double|getEMCCostRate()|
+
+### IUpgradeableMaterial
+`package biggestxuan.emcworld.api.item`
+Items that implement this interface can be used as materials in weapon enhancement cores.  
+  
+Method:  
+|Modifier and Type|Method|
+|-|-|
+|default int|getWeight(ItemStack stack)|
+|default double|breakWeaponRate()|
+
 ## Base Abstract Class  
 ### BaseCuriosItem  
 `package biggestxuan.emcworld.api.item.base`  
@@ -225,6 +324,39 @@ Method:
 |boolean|collideBurst(IManaBurst burst, RayTraceResult pos, boolean isManaBlock, boolean dead, ItemStack stack)|
 |void|(IManaBurst burst, ItemStack stack)|
 |boolean|doParticles(IManaBurst burst, ItemStack stack)|
+
+# Event
+`package biggestxuan.emcworld.api.event;`  
+  
+All events extends PlayerEvent.  
+### PlayerAddMaxLevelEvent
+ 
+This event fired when player use item to add max professional level.  
+It is not cancelable.  
+
+|Modifier and Type|Method|
+|-|-|
+|int|getOriginalLevel()|
+|int|getNowLevel()|
+
+### PlayerCostEMCEvent  
+This event fired when player cost emc,such as attacking mob,hurt damage,use hoe etc.  
+Use transmutation table don't fire this event.  
+This event is not cancelable.  
+
+|Modifier and Type|Method|
+|-|-|
+|long|getEMC()|
+
+### PlayerGetXPEvent  
+This event fired when player get professional exp.  
+You can modify exp amount.  
+This event is not cancelable.  
+|Modifier and Type|Method|
+|-|-|
+|int|getAmount()|
+|void|setAmount(int value)|
+
 
 # Recipe  
 ### Update Recipe  
