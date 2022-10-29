@@ -259,6 +259,29 @@ ZenCodeType.Method:
 ZenCodeType.Method: 
    
 `void addRecipe(String name, IIngredient tree,IItemStack output,IIngredient... ingredients)`
+  
+### Crock Pot  
+  
+#### CrTFoodValue  
+`import mods.emcworld.CrTFoodValue;`  
+  
+ZenCodeType.Constructor: 
+  
+`CrTFoodValue()`  
+  
+ZenCodeType.Method:  
+  
+`CrTFoodValue put(String Category,float value)`
+  
+ZenCodeType.Method:  
+  
+`com.sihenzhang.crockpot.base.FoodValues get()`
+  
+#### Crock Pot Value Definition  
+  
+ZenCodeType.Method:  
+`void addRecipe(String name, IIngredient item, CrTFoodValue values, boolean isTag)`  
+  
 
 # Loot Tables  
 Add item(s) to any loot table.   
