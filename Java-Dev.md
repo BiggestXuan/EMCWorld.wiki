@@ -45,14 +45,23 @@ Method:
 
 ### IUpgradeableWeapon
 `package biggestxuan.emcworld.api.item.equipment.weapon`  
+Extends `IUpgradeableItem`,`IRangeAttackWeapon`,`IAdditionsDamageWeapon`  
 Implementing this interface allows weapons to be upgraded while gaining additional damage.  
   
 Method:  
 |Modifier and Type|Method|
 |-|-|
-|float|getAdditionsDamage(ItemStack stack)|
 |double|getAttackRange(ItemStack stack)|
-
+  
+### IAdditionsDamageWeapon  
+`package biggestxuan.emcworld.api.item.equipment.weapon`  
+Implementing this interface allows weapons to get additions damage.  
+  
+Method:  
+|Modifier and Type|Method|
+|-|-|  
+|float|getAdditionsDamage(ItemStack stack)|
+  
 ### ICostEMCItem
 `package biggestxuan.emcworld.api.item`  
 Items that implement this interface can modify the item's EMC multiplier, such as using item attacks, death penalties, and picking up this item.  
