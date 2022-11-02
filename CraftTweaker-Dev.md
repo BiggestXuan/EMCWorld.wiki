@@ -124,8 +124,49 @@ Remove a Compression Recipe.
 `function removeCompressionRecipe(output as IItemStack) as void`  
   
 ### Mekanism
-Wow, recipes are too many!I want to take a shower~  
-
+Definition:  
+|Name|Package|
+|--|--|
+|IFluidStack|crafttweaker.api.fluid.IFluidStack|
+|GasStack|mods.mekanism.api.chemical.GasStack|
+|SlurryStack|mods.mekanism.api.chemical.SlurryStack|
+|PigmentStack|mods.mekanism.api.chemical.PigmentStack|
+|InfusionStack|mods.mekanism.api.chemical.InfusionStack|
+  
+Explain:  
+|Params|Explain|
+|--|--|
+|addon as string|Additional recipe names are provided to distinguish between recipes of the same type|
+|rate as string|Additional multiplier for output items|
+  
+```
+function DLRecipeSlurry(input as ItemStack,gasInput as GasStack,output as SlurryStack,addon as string) as void  
+function DLRecipeGas(input as ItemStack,gasInput as GasStack,output as GasStack) as void  
+function washingRecipe(fluid as IFluidStack,input as SlurryStack,output as SlurryStack) as void  
+function crystallizingRecipe(slurry as SlurryStack,output as ItemStack) as void  
+function crystallizingGasRecipe(slurry as GasStack,output as ItemStack) as void  
+function injectingRecipe(input as ItemStack,output as ItemStack,rate as int) as void  
+function purifyingRecipe(input as ItemStack,output as ItemStack,rate as int) as void  
+function crushingRecipe(input as ItemStack,output as ItemStack,rate as int) as void  
+function enrichingRecipe(input as ItemStack,output as ItemStack,rate as int) as void  
+function combiningRecipe(input as ItemStack,extra as ItemStack,output as ItemStack) as void  
+function blastRecipe(output as ItemStack,input as ItemStack) as void  
+function infusionConversionRecipe(input as ItemStack,output as InfusionStack) as void  
+function compressingRecipe(input as ItemStack,output as ItemStack) as void  
+function pigmentRecipe(input as ItemStack,output as PigmentStack) as void  
+function metallurgicInfusingRecipe(input as ItemStack,inputInfuse as InfusionStack,output as ItemStack) as void  
+```
+  
+It is used to add multiple production lines to ores that do not support Mekanism.  
+`function addNormalOreProceRecipe(i_117525_0 as ItemStack,dirty_slurry as SlurryStack,clean_slurry as SlurryStack,crystal as ItemStack,shard as ItemStack,clump as ItemStack,dirty_dust as ItemStack,dust as ItemStack,ingot as ItemStack)as void`  
+  
+Remove recipe:  
+```
+function removeInfusionRecipe(name as string[]) as void  
+function removeCompressedRecipe(input as string[]) as void  
+function removeReactionRecipe(input as string[]) as void  
+function removeMetallurgicRecipe(input as string[]) as void
+```
 ### Nature Aura  
 Add a Nature Altar Recipe.  
 `function natureAltarRecipe(input as IIngredient,output as ItemStack,type as int,aura as int) as void`  
