@@ -331,7 +331,7 @@ Method:
 |void|inventoryTick(@Nonnull ItemStack p_77663_1_, @Nonnull World p_77663_2_, @Nonnull Entity p_77663_3_, int p_77663_4_, boolean p_77663_5_)|
 |void|apply(ItemStack stack, BurstProperties props) |
 |boolean|collideBurst(IManaBurst burst, RayTraceResult pos, boolean isManaBlock, boolean dead, ItemStack stack)|
-|void|(IManaBurst burst, ItemStack stack)|
+|void|updateBurst(IManaBurst burst, ItemStack stack)|
 |boolean|doParticles(IManaBurst burst, ItemStack stack)|
 
 # Event
@@ -365,7 +365,32 @@ This event is not cancelable.
 |-|-|
 |int|getAmount()|
 |void|setAmount(int value)|
-
+  
+### PlayerUpgradeItemEvent  
+This event fired when player upgrade weapons or armors.It will not fire it himself.  
+This event has two subclasses.   
+|Modifier and Type|Method|
+|-|-|
+|ItemStack|getItem()|
+|double|getBreakChance()|
+|double|getSuccessChance()|
+  
+#### Pre  
+This event fired when player pressing shift key right on weapon upgrade core.  
+You can modify success chance or break item chance.  
+|Modifier and Type|Method|
+|-|-|
+|void|setSuccessChance(double chance)|
+|void|setBreakChance(double chance)|
+  
+#### After  
+This event fired when the weapon is upgraded.
+  
+|Modifier and Type|Method|
+|-|-|
+|boolean|isBreakItem()|
+|boolean|isSucceed()|
+  
 
 # Recipe  
 ### Update Recipe  
