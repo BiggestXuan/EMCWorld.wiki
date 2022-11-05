@@ -154,6 +154,20 @@ Method:
 |default double|breakWeaponRate()|
 
 ## Base Abstract Class  
+### EMCWorldBaseItem  
+This is a base class for EMCWorld, `EWItem` extends this class.  
+Constructor:  
+`public EMCWorldBaseItem()`  
+`public EMCWorldBaseItem(Properties properties)`  
+`public EMCWorldBaseItem(int rarity)`  
+Method:  
+|Modifier and Type|Method|
+|-|-|
+|private Rarity|getRarity(int r)|
+|double|costEMCWhenAttack(ItemStack stack)|
+|double|getEMCCostRate()|
+  
+
 ### BaseCuriosItem  
 `package biggestxuan.emcworld.api.item.base`  
   
