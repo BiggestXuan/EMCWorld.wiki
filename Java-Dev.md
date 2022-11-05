@@ -388,6 +388,7 @@ This event has two subclasses.
 |ItemStack|getItem()|
 |double|getBreakChance()|
 |double|getSuccessChance()|
+|biggestxuan.emcworld.common.blocks.WeaponUpgradeBlock.WeaponUpgradeBlockTileEntity|getTile()|
   
 #### Pre  
 This event fired when player pressing shift key right on weapon upgrade core.  
