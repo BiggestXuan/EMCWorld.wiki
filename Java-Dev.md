@@ -327,6 +327,7 @@ Method:
 |boolean|canBeHurtBy(@Nonnull DamageSource p_234685_1_)|
 |long|getTickCost(ItemStack stack)|
 |abstract long|EMCModifySecond(ItemStack stack)|
+|private double|getManaBurstSpeed(ItemStack stack)|
 |int|getLevel(ItemStack stack)|
 |void|setLevel(ItemStack stack, int level)|
 |void|addLevel(ItemStack stack, int level)|
